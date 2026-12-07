@@ -3,7 +3,7 @@ name: PR Labels
 
 # yamllint disable-line rule:truthy
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, labeled, unlabeled, synchronize]
   workflow_dispatch:
     inputs:
@@ -11,6 +11,9 @@ on:
         description: Pull request number to validate
         required: true
         type: number
+
+permissions:
+  pull-requests: read
 
 jobs:
   validate:
